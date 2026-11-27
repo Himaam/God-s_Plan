@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — H'S Digital Business</title>
+<meta name="description" content="Contactez H'S Digital Business : téléphone, WhatsApp Business, adresse, e-mail, horaires d'ouverture et formulaire de contact.">
+<meta property="og:title" content="Contact — H'S Digital Business">
+<meta property="og:description" content="Une question, un projet, une inscription ? Écrivez-nous, nous vous répondons.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/logo-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ContactPage","name":"Contact — H'S DIGITAL BUSINESS","description":"Coordonnées, horaires et formulaire de contact de H'S DIGITAL BUSINESS."}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu principal</a>
+<main id="contenu">
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html">Accueil</a> / Contact</p>
+      <h1>Contactez-nous</h1>
+      <p>Une question, un projet, une inscription à une formation ? Écrivez-nous via le formulaire ou par le canal de votre choix.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div>
+        <div id="contactInfo" class="reveal"></div>
+        <div class="map-placeholder reveal" id="mapBox" style="margin-top:24px"></div>
+      </div>
+
+      <div class="form-card reveal">
+        <h2 style="margin-bottom:8px">Envoyez-nous un message</h2>
+        <p style="margin-bottom:22px;font-size:.95rem">Les champs marqués d'un <span style="color:var(--orange);font-weight:700">*</span> sont obligatoires. Votre message est enregistré et peut être envoyé par e-mail ou WhatsApp.</p>
+        <div class="form-success" id="formSuccess" role="status"></div>
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-nom">Nom complet <span class="req">*</span></label>
+              <input type="text" id="f-nom" name="nom" autocomplete="name" required>
+              <p class="error-msg">Veuillez saisir votre nom.</p>
+            </div>
+            <div class="form-group">
+              <label for="f-email">Adresse e-mail <span class="req">*</span></label>
+              <input type="email" id="f-email" name="email" autocomplete="email" required>
+              <p class="error-msg">Veuillez saisir une adresse e-mail valide.</p>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-tel">Téléphone (optionnel)</label>
+              <input type="tel" id="f-tel" name="telephone" autocomplete="tel">
+            </div>
+            <div class="form-group">
+              <label for="f-sujet">Sujet <span class="req">*</span></label>
+              <select id="f-sujet" name="sujet" required>
+                <option value="">— Choisir un sujet —</option>
+                <option value="Demande générale">Demande générale</option>
+                <option value="Services bureautiques">Services bureautiques</option>
+                <option value="Services de proximité">Services de proximité</option>
+                <option value="Inscription à une formation">Inscription à une formation</option>
+                <option value="Renseignement produit">Renseignement produit</option>
+                <option value="Autre demande">Autre demande</option>
+              </select>
+              <p class="error-msg">Veuillez choisir un sujet.</p>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="f-message">Votre message <span class="req">*</span></label>
+            <textarea id="f-message" name="message" required placeholder="Décrivez votre besoin en quelques lignes…"></textarea>
+            <p class="error-msg">Veuillez rédiger un message (10 caractères minimum).</p>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-group" for="f-consent">
+              <input type="checkbox" id="f-consent" required>
+              <span>J'accepte que mes informations soient utilisées pour traiter ma demande, conformément à la <a href="confidentialite.html">politique de confidentialité</a>. <span class="req">*</span></span>
+            </label>
+            <p class="error-msg">Votre consentement est requis pour envoyer le formulaire.</p>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block">✉️ Envoyer le message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

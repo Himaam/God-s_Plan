@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>/index.html</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>/a-propos.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>/services.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>/formations.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>/produits.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>/actualites.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>/contact.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>/mentions-legales.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>/confidentialite.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://VOTRE-DOMAINE.com/index.html</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://VOTRE-DOMAINE.com/a-propos.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://VOTRE-DOMAINE.com/services.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://VOTRE-DOMAINE.com/formations.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://VOTRE-DOMAINE.com/produits.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://VOTRE-DOMAINE.com/actualites.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://VOTRE-DOMAINE.com/contact.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://VOTRE-DOMAINE.com/mentions-legales.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://VOTRE-DOMAINE.com/confidentialite.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

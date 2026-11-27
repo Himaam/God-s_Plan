@@ -59,7 +59,12 @@
           '<button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>' +
         "</div>" +
       "</div>";
-    document.body.insertBefore(header, document.body.firstChild);
+    var skip = document.querySelector(".skip-link");
+    if (skip && skip.parentNode === document.body) {
+      document.body.insertBefore(header, skip.nextSibling);
+    } else {
+      document.body.insertBefore(header, document.body.firstChild);
+    }
     window.addEventListener("scroll", function () {
       header.classList.toggle("is-scrolled", window.scrollY > 8);
     }, { passive: true });
@@ -396,10 +401,29 @@
         ? "mailto:" + encodeURIComponent(cfg.email) + "?subject=" + encodeURIComponent("[Site web] " + sujetVal) + "&body=" + encodeURIComponent("Nom : " + nom + "\nE-mail : " + email + "\nTéléphone : " + (tel || "—") + "\n\n" + message)
         : null;
       var wa = waLink("Bonjour, je suis " + nom + ". " + message);
+      var plain = "Nom : " + nom + "\nE-mail : " + email + "\nTéléphone : " + (tel || "—") + "\nSujet : " + sujetVal + "\n\n" + message;
       success.innerHTML = "<strong>✓ Merci " + esc(nom) + " !</strong><br>Votre demande a bien été enregistrée." +
-        (mailto ? '<br><a href="' + mailto + '">📧 Envoyer aussi par e-mail</a>' : "") +
-        (wa ? '<br><a href="' + wa + '" target="_blank" rel="noopener">💬 Envoyer aussi via WhatsApp</a>' : "") +
-        (!mailto && !wa ? "<br><em>Astuce : renseignez l'e-mail et le WhatsApp dans l'administration pour activer l'envoi direct.</em>" : "");
+        (mailto ? '<br><a href="' + mailto + '">📧 Envoyer mon message par e-mail</a>' : "") +
+        (wa ? '<br><a href="' + wa + '" target="_blank" rel="noopener">💬 Envoyer mon message via WhatsApp</a>' : "") +
+        '<br><button type="button" class="mini-btn" id="copyMsg" style="margin-top:10px">📋 Copier mon message</button>' +
+        (!mailto && !wa ? '<br><small style="display:block;margin-top:10px">⚠️ Aucun e-mail ni numéro WhatsApp n\'est encore renseigné pour ce site : votre message est enregistré, mais il n\'a pas encore été transmis à l\'entreprise. Utilisez « Copier mon message » pour nous l\'envoyer par le canal de votre choix, ou demandez-nous d\'activer l\'envoi automatique.</small>' : "");
+      setTimeout(function () {
+        var copyBtn = el("copyMsg");
+        if (!copyBtn) return;
+        copyBtn.addEventListener("click", function () {
+          var done = function () { copyBtn.textContent = "✓ Message copié"; };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(plain).then(done, function () { copyBtn.textContent = "⚠ Copie impossible"; });
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = plain;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) { copyBtn.textContent = "⚠ Copie impossible"; }
+            ta.remove();
+          }
+        });
+      }, 0);
       success.classList.add("show");
       success.scrollIntoView({ behavior: "smooth", block: "center" });
       form.reset();

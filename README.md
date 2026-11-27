@@ -57,7 +57,7 @@ python3 -m http.server 8000
 # puis http://localhost:8000
 ```
 
-**Déploiement :** déposez les fichiers chez tout hébergeur statique (Netlify, Vercel, GitHub Pages, hébergeur mutualisé…). Pensez à remplacer les URL relatives du `sitemap.xml` par le domaine définitif.
+**Déploiement :** déposez les fichiers chez tout hébergeur statique (Netlify, Vercel, GitHub Pages, hébergeur mutualisé…). Remplacez `https://VOTRE-DOMAINE.com` par votre domaine réel dans `sitemap.xml` et `robots.txt` (aucun domaine n'a été inventé : c'est un marqueur à compléter).
 
 ---
 
@@ -87,7 +87,8 @@ Le site n'invente **aucune** coordonnée, tarif, certification, partenariat ou t
 4. Prix et disponibilités réels des produits ; photos des produits (optionnel).
 5. Dates et contenus réels des actualités (les articles fournis sont des exemples de mise en forme).
 6. Dates clés et fondateur dans la section « Notre histoire » (`a-propos.html`).
-7. Logo officiel définitif dans `assets/img/logo.svg`.
+7. Domaine réel dans `sitemap.xml` / `robots.txt` (marqueur `VOTRE-DOMAINE.com`).
+8. Logo officiel définitif dans `assets/img/logo.svg`.
 
 ---
 

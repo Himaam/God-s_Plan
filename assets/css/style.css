@@ -48,6 +48,8 @@ p{color:var(--grey-text)}
 .skip-link:focus{left:0}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:4px}
 
+.noscript-note{background:var(--grey-light);border-left:4px solid var(--orange);padding:14px 20px;margin:0;font-size:.9rem;color:var(--grey-text)}
+
 /* ---------- Boutons ---------- */
 .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-title);font-weight:700;font-size:1rem;padding:14px 28px;border-radius:999px;border:2px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,color .2s;text-decoration:none!important}
 .btn:hover{transform:translateY(-2px)}
@@ -76,6 +78,7 @@ p{color:var(--grey-text)}
 .main-nav a.active::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:3px;border-radius:3px;background:var(--orange)}
 .header-cta{display:flex;align-items:center;gap:10px}
 .burger{display:none;background:none;border:0;cursor:pointer;padding:10px}
+.main-nav a:hover{text-decoration:none}
 .burger span{display:block;width:26px;height:3px;background:var(--blue-deep);border-radius:3px;margin:5px 0;transition:.25s}
 .burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 .burger.open span:nth-child(2){opacity:0}
@@ -86,7 +89,7 @@ p{color:var(--grey-text)}
 .hero::before{content:"";position:absolute;inset:0;background:
   radial-gradient(600px 300px at 85% 15%,rgba(255,121,0,.28),transparent 60%),
   radial-gradient(500px 400px at 10% 90%,rgba(8,120,232,.35),transparent 60%)}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:88px 0 96px}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:88px 24px 96px}
 .hero .slogan-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font-family:var(--font-title);font-weight:600;font-size:.85rem;padding:8px 16px;border-radius:999px;margin-bottom:22px}
 .hero .slogan-badge i{width:8px;height:8px;border-radius:50%;background:var(--orange);display:inline-block}
 .hero h1{color:#fff;margin-bottom:18px}
@@ -231,6 +234,9 @@ p{color:var(--grey-text)}
 .form-group .error-msg{display:none;font-size:.82rem;color:#C0392B;margin-top:5px}
 .form-group.invalid input,.form-group.invalid select,.form-group.invalid textarea{border-color:#C0392B}
 .form-group.invalid .error-msg{display:block}
+/* le label du consentement garde la mise en forme « texte courant » */
+.form-group label.checkbox-group{display:flex;gap:10px;align-items:flex-start;font-family:var(--font-body);font-weight:400;font-size:.88rem;color:var(--grey-text);margin-bottom:0}
+.form-group label.checkbox-group a{font-weight:500}
 .checkbox-group{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--grey-text)}
 .checkbox-group input{width:18px;height:18px;margin-top:2px;accent-color:var(--blue-electric)}
 .form-success{display:none;background:#E6F7EE;border:1px solid #B8E6CC;border-radius:var(--radius-sm);padding:18px;margin-bottom:18px;color:#137A3F}
@@ -281,7 +287,7 @@ article.prose ul{margin:0 0 14px 22px;color:var(--grey-text)}
 .admin-nav button{display:block;width:100%;text-align:left;background:none;border:0;font-family:var(--font-title);font-weight:600;font-size:.9rem;color:var(--blue-deep);padding:11px 14px;border-radius:10px;cursor:pointer}
 .admin-nav button:hover{background:var(--grey-light)}
 .admin-nav button.active{background:var(--blue-deep);color:#fff}
-.admin-panel{background:#fff;border:1px solid var(--grey-border);border-radius:var(--radius);padding:28px}
+.admin-panel{background:#fff;border:1px solid var(--grey-border);border-radius:var(--radius);padding:28px;overflow-x:auto}
 .admin-table{width:100%;border-collapse:collapse;font-size:.88rem}
 .admin-table th,.admin-table td{padding:10px 12px;border-bottom:1px solid var(--grey-border);text-align:left;vertical-align:top}
 .admin-table th{font-family:var(--font-title);color:var(--blue-deep);font-size:.8rem;text-transform:uppercase;letter-spacing:.5px}
@@ -300,7 +306,7 @@ article.prose ul{margin:0 0 14px 22px;color:var(--grey-text)}
   .grid--3{grid-template-columns:repeat(2,1fr)}
   .values-grid{grid-template-columns:repeat(3,1fr);gap:28px}
   .footer-grid{grid-template-columns:1fr 1fr}
-  .hero-grid{grid-template-columns:1fr;gap:40px;padding:64px 0 72px}
+  .hero-grid{grid-template-columns:1fr;gap:40px;padding:64px 24px 72px}
   .about-grid,.contact-grid,.two-col{grid-template-columns:1fr}
 }
 @media (max-width:768px){

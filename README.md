@@ -35,7 +35,8 @@ God-s_Plan/
 ├── mentions-legales.html Mentions légales
 ├── confidentialite.html  Politique de confidentialité
 ├── admin.html            Administration (voir § 4)
-├── robots.txt / sitemap.xml
+├── 404.html              Page d'erreur personnalisée
+├── robots.txt / sitemap.xml / _headers
 └── assets/
     ├── css/style.css     Design system complet (responsive, accessible)
     ├── js/data.js        Contenus : coordonnées, services, formations, produits, actualités
@@ -92,7 +93,25 @@ Le site n'invente **aucune** coordonnée, tarif, certification, partenariat ou t
 
 ---
 
-## 6. Évolutions prévues
+## 6. Contrôles effectués (qualité)
+
+| Contrôle | Résultat |
+|---|---|
+| Validation HTML stricte (`html-validate`, règles recommandées) sur les 11 pages | ✅ 0 erreur |
+| Syntaxe JavaScript (`node --check`) sur les 3 fichiers | ✅ valide |
+| Parsing CSS complet | ✅ 267 règles, aucune erreur |
+| Liens internes et ancres (`services.html#bureautique`, etc.) | ✅ aucun lien cassé |
+| Rendu de toutes les sections sur chaque page (tests DOM automatisés) | ✅ services, formations, produits, actualités, valeurs, coordonnées |
+| Formulaire : envoi vide, e-mail invalide, consentement manquant, envoi valide | ✅ messages d'erreur, enregistrement, confirmation, réinitialisation |
+| Pré-remplissage `?sujet=` depuis les boutons « Renseignements » | ✅ sujet + message pré-remplis |
+| Administration : ajout, modification, suppression produit / article / formation / catégorie, sauvegarde JSON | ✅ sans erreur JS |
+| Ouverture/fermeture des fenêtres d'article (clic, Échap, focus) et menu mobile (Échap, `aria-expanded`) | ✅ accessible au clavier |
+| Accessibilité : contrastes AA sur fonds clairs, lien d'évitement, `aria-live`, focus visible, `prefers-reduced-motion` | ✅ |
+| `sitemap.xml`, `robots.txt`, `_headers` (CSP, HSTS, cache), page `404.html` | ✅ prêts pour le déploiement |
+
+---
+
+## 7. Évolutions prévues
 
 - **Boutique électronique** : le catalogue produits est structuré pour accueillir un panier et un paiement en ligne.
 - **Envoi d'e-mails automatique** : brancher le formulaire sur un service dédié (Formspree, Netlify Forms, backend léger).
@@ -102,7 +121,7 @@ Le site n'invente **aucune** coordonnée, tarif, certification, partenariat ou t
 
 ---
 
-## 7. Pages et fonctionnalités livrées
+## 8. Pages et fonctionnalités livrées
 
 - ✅ Accueil avec slogan, texte d'accroche, aperçu des services et actualités, boutons d'action
 - ✅ À propos complet (mission, vision, 5 valeurs fondamentales)

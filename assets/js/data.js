@@ -201,8 +201,9 @@
       var raw = localStorage.getItem(key);
       if (raw) {
         var parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length) return parsed;
-        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed;
+        // Un tableau vide est une donnée valide (ex. : catalogue vidé depuis l'administration)
+        if (Array.isArray(parsed)) return parsed;
+        if (parsed && typeof parsed === "object") return parsed;
       }
     } catch (e) { /* stockage indisponible : on garde les valeurs par défaut */ }
     return fallback;

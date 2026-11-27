@@ -94,13 +94,14 @@
     var navLinks = D.nav.map(function (n) {
       return '<li><a href="' + n.href + '">' + esc(n.label) + "</a></li>";
     }).join("");
-    var socials = [
+    var socialDefs = [
       ["facebook", "f", "Facebook"], ["instagram", "◎", "Instagram"],
       ["linkedin", "in", "LinkedIn"], ["tiktok", "♪", "TikTok"], ["youtube", "▶", "YouTube"]
-    ].map(function (s) {
-      var url = cfg.social && cfg.social[s[0]];
-      var href = url ? esc(url) : "contact.html";
-      return '<a href="' + href + '" aria-label="' + s[2] + (url ? "" : " (lien à compléter)") + '"' + (url ? ' target="_blank" rel="noopener"' : "") + ">" + s[1] + "</a>";
+    ];
+    var socials = socialDefs.filter(function (s) {
+      return cfg.social && cfg.social[s[0]];
+    }).map(function (s) {
+      return '<a href="' + esc(cfg.social[s[0]]) + '" aria-label="' + s[2] + ' de H\'S Digital Business" target="_blank" rel="noopener">' + s[1] + "</a>";
     }).join("");
     var contactLines = [];
     if (cfg.phone) contactLines.push("<li>📞 " + esc(cfg.phone) + "</li>");
@@ -118,7 +119,7 @@
             '<img src="assets/img/logo.svg" alt="Logo H\'S Digital Business" width="190" height="40">' +
             "<p>" + esc(cfg.name) + " accompagne les particuliers, les professionnels et les organisations dans un monde en constante évolution.</p>" +
             '<p class="footer-slogan">« ' + esc(cfg.slogan) + " »</p>" +
-            '<div class="social-row">' + socials + "</div>" +
+            (socials ? '<div class="social-row">' + socials + "</div>" : '<p class="footer-social-note">Suivez bientôt nos actualités sur les réseaux sociaux.</p>') +
           "</div>" +
           "<div><h4>Navigation</h4><ul class=\"footer-links\">" + navLinks + "</ul></div>" +
           "<div><h4>Nos services</h4><ul class=\"footer-links\">" + servicesLinks + "</ul></div>" +
@@ -126,7 +127,7 @@
         "</div>" +
         '<div class="footer-bottom">' +
           "<span>© " + new Date().getFullYear() + " " + esc(cfg.name) + " — Tous droits réservés.</span>" +
-          '<span><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Politique de confidentialité</a> · <a href="admin.html">Administration</a></span>' +
+          '<span><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Politique de confidentialité</a> · <a href="contact.html">Contact</a></span>' +
         "</div>" +
       "</div>";
     document.body.appendChild(footer);

@@ -63,7 +63,7 @@ python3 -m http.server 8000
 
 ## 4. Administration
 
-Ouvrez **`admin.html`** : tout y est fonctionnel, sans mot de passe (données stockées dans le navigateur, `localStorage`).
+Accès : **`https://votre-domaine/admin.html`** (le lien n'est volontairement pas publié dans le pied de page). Tout y est fonctionnel, sans mot de passe, car les données sont stockées dans le navigateur (`localStorage`) : **protégez cette page par un mot de passe HTTP chez votre hébergeur**, ou retirez-la du déploiement public si vous ne l'utilisez pas.
 
 - **Produits** : ajouter / modifier / supprimer (prix vide = « Prix sur demande »).
 - **Actualités** : publier des articles (titre, catégorie, date, résumé, corps).

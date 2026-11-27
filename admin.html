@@ -24,15 +24,18 @@
     </div>
   </section>
   <section class="section">
+    <div class="container" style="margin-bottom:24px">
+      <div class="note-box"><strong>Accès réservé à l'entreprise.</strong> Cet espace modifie les données enregistrées dans <em>ce navigateur</em>. En production, protégez l'accès à cette page au niveau de l'hébergement (mot de passe HTTP) ou retirez-la du déploiement public.</div>
+    </div>
     <div class="container admin-wrap">
       <nav class="admin-nav" aria-label="Sections d'administration">
-        <button data-panel="produits" class="active">📦 Produits</button>
-        <button data-panel="actus">📰 Actualités</button>
-        <button data-panel="formations">🎓 Formations</button>
-        <button data-panel="services">🛠️ Services</button>
-        <button data-panel="messages">✉️ Messages</button>
-        <button data-panel="parametres">⚙️ Coordonnées</button>
-        <button data-panel="sauvegarde">💾 Sauvegarde</button>
+        <button data-panel="produits" type="button" class="active">📦 Produits</button>
+        <button data-panel="actus" type="button">📰 Actualités</button>
+        <button data-panel="formations" type="button">🎓 Formations</button>
+        <button data-panel="services" type="button">🛠️ Services</button>
+        <button data-panel="messages" type="button">✉️ Messages</button>
+        <button data-panel="parametres" type="button">⚙️ Coordonnées</button>
+        <button data-panel="sauvegarde" type="button">💾 Sauvegarde</button>
       </nav>
       <div class="admin-panel" id="adminPanel"></div>
     </div>
